@@ -24,7 +24,7 @@ if (!pageId) {
 }
 
 const [site, page] = await Promise.all([
-  fetch('data/site-config.json').then(response => {
+  fetch('data/site-config.json', {cache:'no-store'}).then(response => {
     if (!response.ok) throw new Error('Unable to load data/site-config.json');
     return response.json();
   }),
