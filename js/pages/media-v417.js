@@ -1,4 +1,5 @@
-import {openMedia,embedURL} from '../media-player.js?v=419';
+import {library,collection} from '../media-library.js?v=420';
+import {openMedia,embedURL} from '../media-player.js?v=420';
 const root=document.querySelector('#page-content');
 function assetPath(v){v=String(v||'');return /^(https?:|data:|blob:|assets\/)/i.test(v)?v:v.startsWith('generated/')?'assets/images/'+v:'assets/'+v;}
   const esc = (v='') => String(v).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -128,7 +129,7 @@ function assetPath(v){v=String(v||'');return /^(https?:|data:|blob:|assets\/)/i.
       {label:'HIGHLIGHTS',icon:'▣',url:s.highlights,color:mediaBlue},
       {label:'SLIDESHOWS',icon:'▧',url:s.slideshows,color:mediaBlue}
     ];
-    return `<a href="#" class="media-slide season-archive-slide media-game-slide generated-season-card" aria-label="Open ${esc(s.title)} archive" data-game-title="${esc(s.title)} Season Archive" data-game-opponent="Full Matches • Highlights • Slideshows" data-game-result="${esc(s.subtitle||'Season Archive')}" data-full="${esc(s.fullMatches||'')}" data-highlights="${esc(s.highlights||'')}" data-slideshow="${esc(s.slideshows||'')}" data-full-label="▶ Full Matches" data-highlights-label="▣ Highlights" data-slideshow-label="▧ Slideshows">
+    return `<a href="#" class="media-slide season-archive-slide media-game-slide generated-season-card" aria-label="Open ${esc(s.title)} archive" data-season-name="${esc(s.title)}" data-game-title="${esc(s.title)} Season Archive" data-game-opponent="Full Matches • Highlights • Slideshows" data-game-result="${esc(s.subtitle||'Season Archive')}" data-full="${esc(s.fullMatches||'')}" data-highlights="${esc(s.highlights||'')}" data-slideshow="${esc(s.slideshows||'')}" data-full-label="▶ Full Matches" data-highlights-label="▣ Highlights" data-slideshow-label="▧ Slideshows">
       <div class="generated-wide-card generated-season-layout" style="--card-accent:${mediaBlue}">
         <section class="generated-wide-visual generated-season-visual" style="background-image:url('${esc(versionedAsset(s.cardImage || data.assets.seasonCardBackground || data.assets.mediaBackground || 'generated/media-card-background.png',data.version))}')"></section>
         <section class="generated-wide-actions">${actionRows(rows)}</section>
@@ -139,7 +140,7 @@ function assetPath(v){v=String(v||'');return /^(https?:|data:|blob:|assets\/)/i.
     const accent=theme==='blue'?'#20bfff':'#f5c542';
     const original=data.colors?.[p.category];
     const themed={...data,colors:{...(data.colors||{}),[p.category]:accent,archive:accent}};
-    return `<a class="media-slide generated-playlist-card theme-${theme}" ${linkAttrs(p.url)} aria-label="Open ${esc(p.title)} playlist">${mediaArt(themed,p.title,p.category,p.cardImage)}</a>`;
+    return `<a class="media-slide generated-playlist-card theme-${theme}" ${linkAttrs(p.url)} data-collection-id="${esc(p.id)}" aria-label="Open ${esc(p.title)} playlist">${mediaArt(themed,p.title,p.category,p.cardImage)}</a>`;
   }
 
 
@@ -414,7 +415,20 @@ root.querySelectorAll('[data-generated-source]').forEach(el=>{el.innerHTML=sourc
 
 const modal=document.createElement('dialog');modal.className='legacy-dialog';modal.innerHTML='<button type="button" class="legacy-close" aria-label="Close">×</button><h2></h2><p></p><div class="legacy-video"></div><div class="legacy-actions"></div>';document.body.append(modal);let opener;
 modal.querySelector('.legacy-close').onclick=()=>modal.close();modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('close',()=>{modal.querySelector('.legacy-video').replaceChildren();if(!document.querySelector(".ag-player[open]"))opener?.focus({preventScroll:true})});
-root.addEventListener('click',e=>{if(e.target.closest('.legacy-top')){window.scrollTo({top:0,behavior:'smooth'});return;}const a=e.target.closest('[data-game-title]');if(!a){const card=e.target.closest('.generated-playlist-card');if(card&&embedURL(card.href)){e.preventDefault();const items=[...card.closest('.carousel-track').querySelectorAll('.generated-playlist-card')].filter(x=>embedURL(x.href)).map(x=>({url:x.href,label:(x.getAttribute('aria-label')||'Playlist').replace(/^Open /,'').replace(/ playlist$/,'')}));openMedia(card.href,'Media Collection',{items});}return;}e.preventDefault();opener=a;modal.querySelector('h2').textContent=a.dataset.gameTitle;modal.querySelector('p').textContent=[a.dataset.gameOpponent,a.dataset.gameResult].filter(Boolean).join(' • ');const actions=modal.querySelector('.legacy-actions');actions.replaceChildren();const season=a.classList.contains('generated-season-card');for(const [key,label] of [['full',season?'Full Matches':'Full Match'],['highlights','Highlights'],['slideshow',season?'Slideshows':'Slideshow'],['award','Watch Award Video'],['goal','Goal of the Game'],['save','Save of the Game'],['assist','Assist of the Game'],['play','Play of the Game'],['player','Player of the Game']]){const value=a.dataset[key];if(!value||value==='#')continue;let u;try{u=new URL(value);if(!['https:','http:'].includes(u.protocol))continue;}catch{continue;}const link=document.createElement('a');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;actions.append(link);if(embedURL(u.href)){link.addEventListener('click',ev=>{ev.preventDefault();const items=[...actions.querySelectorAll('a')].map(x=>({url:x.href,label:x.textContent}));const title=[a.dataset.gameTitle,a.dataset.gameOpponent,a.dataset.gameResult].filter(Boolean).join(' • ');modal.close();openMedia(u.href,title,{items,returnLabel:'← Return to Media'});});}}if(!actions.children.length)actions.textContent='Media coming soon.';modal.showModal();const row=e.target.closest('.generated-game-card .generated-action-row');if(row){const index=[...row.parentElement.children].indexOf(row);const label=['Full Match','Highlights','Slideshow'][index];[...actions.querySelectorAll('a')].find(link=>link.textContent===label)?.click();}});
+root.addEventListener('click',e=>{
+ if(e.target.closest('.legacy-top')){window.scrollTo({top:0,behavior:'smooth'});return;}
+ const a=e.target.closest('[data-game-title],.generated-playlist-card');if(!a)return;
+ e.preventDefault();opener=a;
+ const season=a.dataset.seasonName,p=data.playlists.find(p=>String(p.id)===a.dataset.collectionId);
+ const title=season||p?.title||a.dataset.gameTitle;
+ const groups=season?library(data,season):p?collection(data,p,!!a.closest('#galaxy-archive')):[];
+ modal.querySelector('h2').textContent=title;modal.querySelector('p').textContent=season?'Complete season collection':p?p.description||'Media collection':[a.dataset.gameOpponent,a.dataset.gameResult].filter(Boolean).join(' • ');
+ const actions=modal.querySelector('.legacy-actions');actions.replaceChildren();
+ const items=groups.length?groups.map(g=>({label:g.label,url:g.items[0].url})): [['full','Full Match'],['highlights','Highlights'],['slideshow','Slideshow'],['award','Watch Award Video'],['goal','Goal of the Game'],['save','Save of the Game'],['assist','Assist of the Game'],['play','Play of the Game'],['player','Player of the Game']].map(([key,label])=>({label,url:a.dataset[key]})).filter(x=>embedURL(x.url));
+ items.forEach((item,i)=>{const link=document.createElement('a');link.href=item.url;link.textContent=item.label;actions.append(link);link.onclick=ev=>{ev.preventDefault();modal.close();openMedia(item.url,title,{items,groups,groupIndex:i,returnLabel:'← Return to Media Center',returnFocus:a});};});
+ if(!items.length)actions.textContent='Media coming soon.';modal.showModal();
+ const row=e.target.closest('.generated-action-row');if(row){const index=[...row.parentElement.children].indexOf(row);const label=(season?['Full Matches','Highlights','Slideshows']:['Full Match','Highlights','Slideshow'])[index];[...actions.querySelectorAll('a')].find(link=>link.textContent===label)?.click();}
+});
 const aliases={'best-of':'best-of-galaxy','complete-archive':'galaxy-archive','seasons':'game-archive'};
 function jump(behavior='smooth') { const hash=location.hash.slice(1); const section=document.getElementById(aliases[hash]||hash); if(!section)return; const header=document.querySelector('.site-frame'); const offset=header?header.offsetHeight+Math.max(0,parseFloat(getComputedStyle(header).top)||0):0; const heading=section.querySelector('.media-section-heading')||section; window.scrollTo({top:window.scrollY+heading.getBoundingClientRect().top-offset-16,behavior}); }
 window.addEventListener('hashchange',()=>jump());
