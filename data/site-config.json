@@ -69,16 +69,20 @@
           "href": "media.html#latest-games"
         },
         {
-          "label": "Seasons",
-          "href": "seasons.html"
+          "label": "Game Awards",
+          "href": "media.html#game-awards"
         },
         {
-          "label": "Best Of",
-          "href": "media.html#best-of"
+          "label": "Game Archive",
+          "href": "media.html#game-archive"
+        },
+        {
+          "label": "Best of Galaxy",
+          "href": "media.html#best-of-galaxy"
         },
         {
           "label": "Complete Archive",
-          "href": "media.html#complete-archive"
+          "href": "media.html#galaxy-archive"
         }
       ]
     },
@@ -235,7 +239,7 @@
       }
     ]
   },
-  "version": "4.16",
+  "version": "4.17",
   "contactEmail": "allstargalaxy@example.com",
   "xitlaliLogo": "assets/images/logos/xitlali-media-logo.png",
   "xitlaliUrl": "https://xitlalimedia.com/",

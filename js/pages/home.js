@@ -41,7 +41,7 @@ const CARD_DEFINITIONS = [
     id: 'awards',
     title: 'Game Awards',
     description: 'Celebrate the player, goal, save, assist, and play of each game.',
-    href: 'game-awards.html',
+    href: 'media.html#game-awards',
     cta: 'View Game Awards →',
     icon: 'awards'
   },
@@ -49,7 +49,7 @@ const CARD_DEFINITIONS = [
     id: 'best',
     title: 'Best Of',
     description: 'Watch the greatest goals, saves, assists, plays, and moments.',
-    href: 'media.html#best-of',
+    href: 'media.html#best-of-galaxy',
     cta: 'Explore the Best →',
     icon: 'best'
   },
@@ -57,7 +57,7 @@ const CARD_DEFINITIONS = [
     id: 'archive',
     title: 'Complete Archive',
     description: 'Browse the full collection of seasons, games, playlists, and videos.',
-    href: 'seasons.html',
+    href: 'media.html#galaxy-archive',
     cta: 'Open the Archive →',
     icon: 'archive'
   }
@@ -101,6 +101,8 @@ function metricsFrom(data = {}) {
   const news = (data.news || []).filter(isPublished);
 
   const videos = gameVideoCount(games);
+  const latestGames = games.filter(g=>g.group==='latest');
+  const latestVideos = gameVideoCount(latestGames);
   const awardVideos = awards.filter(item => isRealLink(item.videoUrl)).length;
   const shuffleVideos = videos + awardVideos;
   const searchable = games.length + players.length + seasons.length + playlists.length + awards.length + news.length;
@@ -109,7 +111,7 @@ function metricsFrom(data = {}) {
   return {
     shuffle: `${shuffleVideos} VIDEO${shuffleVideos === 1 ? '' : 'S'} READY TO SHUFFLE`,
     search: `${searchable} SEARCHABLE ITEM${searchable === 1 ? '' : 'S'}`,
-    latest: `${games.length} GAME${games.length === 1 ? '' : 'S'} • ${videos} VIDEO${videos === 1 ? '' : 'S'}`,
+    latest: `${latestGames.length} GAME${latestGames.length === 1 ? '' : 'S'} • ${latestVideos} VIDEO${latestVideos === 1 ? '' : 'S'}`,
     awards: `${awardVideos} AWARD VIDEO${awardVideos === 1 ? '' : 'S'}`,
     best: `${bestOf} FEATURED COLLECTION${bestOf === 1 ? '' : 'S'}`,
     archive: `${seasons.length} SEASON${seasons.length === 1 ? '' : 'S'} • ${playlists.length} COLLECTION${playlists.length === 1 ? '' : 'S'}`
