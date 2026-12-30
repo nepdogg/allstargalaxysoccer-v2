@@ -15,7 +15,7 @@
    Do not place page-specific content here. Page-only behavior belongs in
    js/pages/<page>.js so it cannot accidentally affect another page.
 ============================================================================ */
-import { mountSiteFrame, mountFooter } from './site-frame.js?v=418';
+import { mountSiteFrame, mountFooter } from './site-frame.js?v=419';
 
 const pageId = document.body.dataset.page;
 
@@ -47,6 +47,7 @@ document.body.prepend(galaxyBackdrop);
 
 mountSiteFrame(site, page);
 mountFooter(site);
+window.dispatchEvent(new Event('ag-frame-ready'));
 
 /* Exposed for troubleshooting from the browser console. */
 window.AllstarGalaxy = { site, page };
