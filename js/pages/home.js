@@ -16,7 +16,7 @@ const CARD_DEFINITIONS = [
   {
     id: 'shuffle',
     title: 'Galaxy Shuffle',
-    description: 'Let the Galaxy choose a random game and video from the archive.',
+    description: 'Let the Galaxy choose a video, collection or player profile.',
     href: 'galaxy-shuffle.html',
     cta: 'Start Shuffle →',
     icon: 'shuffle'
@@ -53,14 +53,17 @@ const CARD_DEFINITIONS = [
     cta: 'Explore the Best →',
     icon: 'best'
   },
+  {id:'seasons',title:'Game Archive',description:'Browse games by season.',href:'media.html#game-archive',cta:'Browse Seasons →',icon:'archive'},
   {
     id: 'archive',
-    title: 'Complete Archive',
+    title: 'Complete Media Archive',
     description: 'Browse the full collection of seasons, games, playlists, and videos.',
     href: 'media.html#galaxy-archive',
     cta: 'Open the Archive →',
     icon: 'archive'
-  }
+  },
+  {id:'team',title:'Meet the Team',description:'Discover the roster and player profiles.',href:'team.html#roster',cta:'Meet the Galaxy →',icon:'team'},
+  {id:'follow',title:'Follow the Team',description:'Connect with the Galaxy on social media.',href:'follow.html',cta:'Follow the Galaxy →',icon:'follow'}
 ];
 
 
@@ -72,6 +75,8 @@ function homeIconSvg(id) {
     latest: `<svg ${common}><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m10 9 5 3-5 3Z"/><path d="M7 6.8h10"/></svg>`,
     awards: `<svg ${common}><path d="M8 4h8v4a4 4 0 0 1-8 0Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4"/><path d="M16 6h3v1a4 4 0 0 1-4 4"/><path d="M12 12v5"/><path d="M8.5 20h7"/><path d="M10 17h4"/></svg>`,
     best: `<svg ${common}><path d="m12 3 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 17.03l-5.5 2.89 1.05-6.12L3.1 9.47l6.15-.9Z"/></svg>`,
+    team: `<svg ${common}><circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/></svg>`,
+    follow: `<svg ${common}><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>`,
     archive: `<svg ${common}><path d="M4 7h16v13H4Z"/><path d="M3 4h18v4H3Z"/><path d="M9 11h6"/></svg>`
   };
   return icons[id] || icons.archive;
@@ -114,6 +119,8 @@ function metricsFrom(data = {}) {
     latest: `${latestGames.length} GAME${latestGames.length === 1 ? '' : 'S'} • ${latestVideos} VIDEO${latestVideos === 1 ? '' : 'S'}`,
     awards: `${awardVideos} AWARD VIDEO${awardVideos === 1 ? '' : 'S'}`,
     best: `${bestOf} FEATURED COLLECTION${bestOf === 1 ? '' : 'S'}`,
+    seasons: `${seasons.length} SEASONS • ${games.length} GAMES`,
+    team: `${players.length} PLAYERS`,
     archive: `${seasons.length} SEASON${seasons.length === 1 ? '' : 'S'} • ${playlists.length} COLLECTION${playlists.length === 1 ? '' : 'S'}`
   };
 }
@@ -148,9 +155,10 @@ async function init() {
     latest: 'LATEST GAMES',
     awards: 'AWARD VIDEOS',
     best: 'FEATURED COLLECTIONS',
-    archive: 'SEASONS • COLLECTIONS'
+    archive: 'SEASONS • COLLECTIONS', seasons:'SEASONS', team:'TEAM ROSTER', follow:'SOCIAL PLATFORMS'
   });
 
+  fetch('data/site-config.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{const n=root.querySelector('[data-metric=follow]');if(n)n.textContent=Object.values(s.social||{}).filter(v=>/^https:\/\//.test(v)).length+' SOCIAL PLATFORMS';}).catch(()=>{});
   try {
     const response = await fetch('data/master-content.json', { cache: 'no-store' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

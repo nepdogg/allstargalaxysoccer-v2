@@ -1,0 +1,1 @@
+V4.22 cumulative update. Nine home cards; Shuffle replaces Explore; legacy Explore redirects; category filters and player discovery. Back up site-config.json and merge custom settings. Master content database not replaced. Browser and GitHub testing required.

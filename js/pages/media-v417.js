@@ -1,5 +1,5 @@
-import {library,collection} from '../media-library.js?v=421';
-import {openMedia,embedURL} from '../media-player.js?v=421';
+import {library,collection} from '../media-library.js?v=423';
+import {openMedia,embedURL} from '../media-player.js?v=423';
 const root=document.querySelector('#page-content');
 function assetPath(v){v=String(v||'');return /^(https?:|data:|blob:|assets\/)/i.test(v)?v:v.startsWith('generated/')?'assets/images/'+v:'assets/'+v;}
   const esc = (v='') => String(v).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));

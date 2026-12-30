@@ -87,39 +87,12 @@
       ]
     },
     {
-      "id": "explore",
-      "label": "Explore",
-      "href": "explore.html",
+      "id": "shuffle",
+      "label": "Shuffle",
+      "href": "galaxy-shuffle.html",
       "matches": [
-        "explore",
         "shuffle",
-        "awards"
-      ],
-      "submenu": [
-        {
-          "label": "Explore & Discover",
-          "href": "explore.html"
-        },
-        {
-          "label": "Galaxy Shuffle",
-          "href": "galaxy-shuffle.html"
-        },
-        {
-          "label": "Game Awards",
-          "href": "game-awards.html"
-        },
-        {
-          "label": "Best of Allstar Galaxy",
-          "href": "media.html#best-of"
-        },
-        {
-          "label": "Season Archive",
-          "href": "seasons.html"
-        },
-        {
-          "label": "Search Everything",
-          "href": "search.html"
-        }
+        "explore"
       ]
     },
     {
@@ -178,8 +151,8 @@
         "href": "media.html"
       },
       {
-        "label": "Explore",
-        "href": "explore.html"
+        "label": "Shuffle",
+        "href": "galaxy-shuffle.html"
       },
       {
         "label": "Live",
@@ -216,8 +189,8 @@
         "href": "media.html"
       },
       {
-        "label": "Explore",
-        "href": "explore.html"
+        "label": "Shuffle",
+        "href": "galaxy-shuffle.html"
       },
       {
         "label": "Live",
@@ -239,7 +212,7 @@
       }
     ]
   },
-  "version": "4.21",
+  "version": "4.23",
   "contactEmail": "allstargalaxy@example.com",
   "xitlaliLogo": "assets/images/logos/xitlali-media-logo.png",
   "xitlaliUrl": "https://xitlalimedia.com/",

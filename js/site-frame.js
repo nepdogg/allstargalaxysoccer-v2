@@ -173,8 +173,8 @@ export function mountSiteFrame(site,page){
    let closeTimer;
    const open=()=>{clearTimeout(closeTimer);closeAll(item);item.classList.add('is-open');button.setAttribute('aria-expanded','true')};
    const delayedClose=()=>{clearTimeout(closeTimer);closeTimer=setTimeout(()=>{item.classList.remove('is-open');button.setAttribute('aria-expanded','false')},280)};
-   item.addEventListener('mouseenter',open); item.addEventListener('mouseleave',delayedClose);
-   button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();item.classList.contains('is-open')?delayedClose():open()});
+   if(matchMedia('(hover: hover) and (pointer: fine)').matches){item.addEventListener('mouseenter',open); item.addEventListener('mouseleave',delayedClose);}
+   button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();item.classList.contains('is-open')?closeAll():open()});
  });
  host.addEventListener('click',e=>{if(e.target.closest('.submenu a'))closeAll()}); document.addEventListener('click',e=>{if(!e.target.closest('.submenu-toggle'))closeAll()}); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 }
