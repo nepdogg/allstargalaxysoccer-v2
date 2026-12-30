@@ -15,7 +15,7 @@
    Do not place page-specific content here. Page-only behavior belongs in
    js/pages/<page>.js so it cannot accidentally affect another page.
 ============================================================================ */
-import { mountSiteFrame, mountFooter } from './site-frame.js?v=420';
+import { mountSiteFrame, mountFooter } from './site-frame.js?v=421';
 
 const pageId = document.body.dataset.page;
 

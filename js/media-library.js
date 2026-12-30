@@ -1,4 +1,4 @@
-import {embedURL} from './media-player.js?v=420';
+import {embedURL} from './media-player.js?v=421';
 const norm=x=>String(x||'').trim().toLowerCase();
 const valid=x=>!!embedURL(x);
 const item=(url,label,season='')=>({url,label,season});
