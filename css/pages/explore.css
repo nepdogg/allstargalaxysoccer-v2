@@ -7,3 +7,4 @@ body[data-page="explore"] .page-main{background:linear-gradient(180deg,rgba(var(
 .discovery-strip a{padding:10px 16px;border:1px solid var(--accent);border-radius:999px;color:#fff;background:rgba(var(--accent-rgb),.08);text-decoration:none;font-weight:850}
 .discovery-strip a:hover,.discovery-strip a:focus-visible{color:#000;background:var(--accent);outline:none}
 @media(max-width:760px){.explore-card-icon{right:18px;top:16px;font-size:1.65rem}}
+.explore-full-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;cursor:pointer}.explore-full-card .explore-link{margin-top:auto;color:var(--accent);font-weight:800}.explore-full-card:hover,.explore-full-card:focus-visible{box-shadow:0 0 18px rgba(var(--accent-rgb),.5);outline:1px solid var(--accent)}

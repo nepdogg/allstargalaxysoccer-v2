@@ -15,7 +15,7 @@
    Do not place page-specific content here. Page-only behavior belongs in
    js/pages/<page>.js so it cannot accidentally affect another page.
 ============================================================================ */
-import { mountSiteFrame, mountFooter } from './site-frame.js';
+import { mountSiteFrame, mountFooter } from './site-frame.js?v=418';
 
 const pageId = document.body.dataset.page;
 
@@ -24,7 +24,7 @@ if (!pageId) {
 }
 
 const [site, page] = await Promise.all([
-  fetch('data/site-config.json', {cache:'no-store'}).then(response => {
+  fetch('data/site-config.json',{cache:'no-store'}).then(response => {
     if (!response.ok) throw new Error('Unable to load data/site-config.json');
     return response.json();
   }),

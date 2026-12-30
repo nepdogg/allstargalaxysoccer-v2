@@ -1,0 +1,1 @@
+V4.18 update-only. Back up site-config.json and merge local customizations. Master content unchanged. Shuffle migrated from original source with adapted CSS. Search graphics use CSS tint. Browser deployment not tested.

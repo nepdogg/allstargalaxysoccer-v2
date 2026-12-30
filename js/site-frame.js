@@ -176,7 +176,7 @@ export function mountSiteFrame(site,page){
    item.addEventListener('mouseenter',open); item.addEventListener('mouseleave',delayedClose);
    button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();item.classList.contains('is-open')?delayedClose():open()});
  });
- document.addEventListener('click',()=>closeAll()); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+ host.addEventListener('click',e=>{if(e.target.closest('.submenu a'))closeAll()}); document.addEventListener('click',e=>{if(!e.target.closest('.submenu-toggle'))closeAll()}); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 }
 
 export function mountFooter(site){
